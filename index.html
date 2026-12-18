@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PETROLDIESEL</title>
+<meta name="claude:search" content="Minimal one-screen mobile page for PETROLDIESEL, a hip-hop artist, in neon green. Shows the cover art of the single 2AM in Rajnandgaon, a small artist photo, and three buttons to stream it on Spotify, Apple Music and YouTube Music. Like a link-in-bio or music smart link page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one screen, no scroll. Artist row on top, square cover filling the free space, song title, three stream buttons at the bottom. */
+:root {
+  --ink: #030a04;
+  --acid: #3dff1f;
+  --mist: #c9e8c3;
+  --dim: #7fa383;
+  --line: #1c3a22;
+  --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --f-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--ink); }
+body {
+  position: relative;
+  overflow: hidden;
+  color: var(--mist);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(3,10,4,.72), rgba(3,10,4,.88)), url("img/cover2.jpg") center / cover no-repeat;
+  z-index: 0;
+}
+a:focus-visible { outline: 3px solid var(--mist); outline-offset: 3px; }
+
+.page { position: relative; z-index: 1; height: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+.artist { display: flex; align-items: center; gap: 12px; flex: none; }
+.dp { width: 44px; height: 44px; border-radius: 50%; position: relative; overflow: hidden; flex: none; border: 1px solid var(--acid); }
+.dp img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15); }
+.dp::after { content: ""; position: absolute; inset: 0; background: #1dff2e; mix-blend-mode: multiply; }
+.artist h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: var(--acid); line-height: 1; }
+
+.stage { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+.cover { width: min(100cqw, 100cqh); aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--ink); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.song { flex: none; display: flex; flex-direction: column; gap: 2px; }
+.song span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.song h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1.05; text-transform: uppercase; color: var(--mist); }
+
+.links { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.link { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; text-decoration: none; border: 1px solid var(--acid); color: var(--acid); font-family: var(--f-display); font-size: 22px; letter-spacing: .04em; text-transform: uppercase; }
+.link.primary { background: var(--acid); color: var(--ink); }
+.link i { font-style: normal; font-family: var(--f-mono); font-size: 18px; }
+</style>
+
+<main class="page">
+  <header class="artist">
+    <div class="dp"><img src="img/dp.jpg" alt="PETROLDIESEL" width="700" height="700"></div>
+    <h1>PETROLDIESEL</h1>
+  </header>
+
+  <div class="stage">
+    <div class="cover">
+      <img src="img/cover1.jpg" alt="Cover art for 2AM in Rajnandgaon: green-tinted car interior with a hand holding a cup" width="900" height="900">
+    </div>
+  </div>
+
+  <div class="song">
+    <span>Single</span>
+    <h2>2AM in Rajnandgaon</h2>
+  </div>
+
+  <nav class="links" aria-label="Listen to 2AM in Rajnandgaon">
+    <a class="link primary" href="https://open.spotify.com/track/0O0TXXqBmzK8AozwIq8VBe?si=9442a2bf61cc42f5" target="_blank" rel="noopener">Spotify <i>&#8599;</i></a>
+    <a class="link" href="https://music.apple.com/in/album/2am-in-rajnandgaon-single/6849065365" target="_blank" rel="noopener">Apple Music <i>&#8599;</i></a>
+    <a class="link" href="https://music.youtube.com/watch?v=ZvaE7pRARc0&si=6a9N8SoxwMIRakoC&drli=1" target="_blank" rel="noopener">YouTube Music <i>&#8599;</i></a>
+  </nav>
+</main>
+
+</body></html>
